@@ -1,0 +1,257 @@
+/* ==========================================================
+   Softronix IT Training - Student Record page
+   Load AFTER Bootstrap so these rules override it.
+   ========================================================== */
+
+:root {
+    --navy: #17324d;
+    --navy-dark: #10243a;
+    --teal: #0f766e;
+    --teal-dark: #0b5a54;
+    --danger: #b42318;
+    --danger-dark: #8f1c12;
+    --page-bg: #f3f5f7;
+    --surface: #ffffff;
+    --row-alt: #f8fafb;
+    --row-hover: #eaf3f2;
+    --line: #dde3ea;
+    --text: #1f2933;
+    --text-muted: #5b6b7b;
+    --radius: 8px;
+}
+
+/* ---------- Base ---------- */
+body {
+    background: var(--page-bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #f2b84b;
+    outline-offset: 2px;
+}
+
+/* ---------- Navbar ---------- */
+.navbar.bg-primary {
+    background-color: var(--navy) !important;   /* overrides Bootstrap's bg-primary */
+    padding: 0.75rem 1.5rem;
+    border-bottom: 3px solid var(--teal);
+    box-shadow: 0 2px 8px rgba(16, 36, 58, 0.25);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    font-size: 1.15rem;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.78);
+    padding: 0.5rem 0.9rem;
+    transition: color 0.15s ease;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .active > .nav-link {
+    color: #fff;
+}
+
+.navbar-dark .navbar-nav .nav-link.disabled {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.dropdown-menu {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 20px rgba(16, 36, 58, 0.15);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background: var(--row-hover);
+    color: var(--navy);
+}
+
+/* Search box in navbar */
+.navbar .form-control {
+    border: 0;
+    border-radius: var(--radius);
+    min-width: 200px;
+}
+
+.navbar .btn-outline-success {
+    color: #fff;
+    border-color: var(--teal);
+    background: var(--teal);
+    border-radius: var(--radius);
+}
+
+.navbar .btn-outline-success:hover {
+    background: var(--teal-dark);
+    border-color: var(--teal-dark);
+}
+
+/* ---------- Page container (matches the "conatiner" spelling in the HTML) ---------- */
+.conatiner,
+.container-main {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* ---------- Card (Bootstrap .jumbotron) ---------- */
+.jumbotron {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(16, 36, 58, 0.06);
+    padding: 2rem 2.25rem;
+    margin-bottom: 0;
+    text-align: left;               /* cancels align="center" from the wrapper */
+}
+
+.jumbotron h3 {
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 1.6rem;
+    margin: 0 0 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--line);
+}
+
+/* ---------- Table ---------- */
+.jumbotron table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 1.75rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.jumbotron thead th {
+    background: var(--navy);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.9rem 1rem;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.jumbotron tbody td {
+    padding: 0.8rem 1rem;
+    border-top: 1px solid var(--line);
+    vertical-align: middle;
+    text-align: left;
+}
+
+.jumbotron tbody tr:nth-child(even) td {
+    background: var(--row-alt);
+}
+
+.jumbotron tbody tr:hover td {
+    background: var(--row-hover);
+}
+
+/* Action column */
+.jumbotron td:last-child,
+.jumbotron th:last-child {
+    white-space: nowrap;
+}
+
+/* ---------- Buttons inside the card ---------- */
+.jumbotron .btn {
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Smaller buttons inside table rows (beats .btn-lg thanks to higher specificity) */
+.jumbotron td .btn {
+    padding: 0.3rem 0.85rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    margin-right: 0.35rem;
+}
+
+.jumbotron td .btn:last-child {
+    margin-right: 0;
+}
+
+.jumbotron .btn-outline-danger {
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+.jumbotron .btn-outline-danger:hover {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+}
+
+.jumbotron .btn-outline-success {
+    color: var(--teal);
+    border-color: var(--teal);
+}
+
+.jumbotron .btn-outline-success:hover {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+}
+
+/* Back button */
+.jumbotron .btn-primary {
+    background: var(--navy);
+    border-color: var(--navy);
+    padding: 0.55rem 1.6rem;
+}
+
+.jumbotron .btn-primary:hover {
+    background: var(--navy-dark);
+    border-color: var(--navy-dark);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .conatiner,
+    .container-main {
+        margin: 1rem auto;
+    }
+
+    .jumbotron {
+        padding: 1.25rem;
+    }
+
+    .jumbotron h3 {
+        font-size: 1.3rem;
+    }
+
+    /* Let the table scroll sideways instead of breaking the layout */
+    .jumbotron table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .navbar .form-control {
+        min-width: 0;
+        width: 100%;
+    }
+}
+
+/* ---------- Respect reduced-motion preference ---------- */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
